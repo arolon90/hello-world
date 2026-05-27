@@ -38,23 +38,23 @@ def abrir_buzones_entrada():
         print("Sesión iniciada. Cargando home...")
         time.sleep(2)
 
-        # 5. Pasar el cursor sobre el menú "Buzones" para desplegar
+        # 5. Desplegar el menú Buzones con JavaScript (evita problemas de hover CSS)
         menu_buzones = wait.until(
             EC.presence_of_element_located(
                 (By.XPATH, "//ul[contains(@class,'navbar-nav')]//a[contains(text(),'Buzones')]")
             )
         )
-        ActionChains(driver).move_to_element(menu_buzones).perform()
+        driver.execute_script("arguments[0].click();", menu_buzones)
         print("Menú Buzones desplegado...")
         time.sleep(1)
 
-        # 6. Hacer clic en "Entrada"
+        # 6. Hacer clic en "Entrada" con JavaScript directamente
         entrada = wait.until(
-            EC.element_to_be_clickable(
+            EC.presence_of_element_located(
                 (By.XPATH, "//ul[contains(@class,'sub-menu')]//a[contains(text(),'Entrada')]")
             )
         )
-        entrada.click()
+        driver.execute_script("arguments[0].click();", entrada)
         print("Clic en Entrada realizado!")
 
         # 7. Esperar a que cargue la bandeja de entrada
