@@ -37,28 +37,49 @@ def abrir_buzones_entrada():
         wait.until(EC.presence_of_element_located((By.CSS_SELECTOR, ".navbar-nav")))
         print("Sesión iniciada. Cargando home...")
         time.sleep(2)
+        driver.save_screenshot("paso1_home.png")
+        print(">> Captura guardada: paso1_home.png")
 
-        # 5. Desplegar el menú Buzones con JavaScript (evita problemas de hover CSS)
+        # 5. Resaltar y hacer clic en "Buzones"
         menu_buzones = wait.until(
             EC.presence_of_element_located(
                 (By.XPATH, "//ul[contains(@class,'navbar-nav')]//a[contains(text(),'Buzones')]")
             )
         )
-        driver.execute_script("arguments[0].click();", menu_buzones)
-        print("Menú Buzones desplegado...")
-        time.sleep(1)
+        # Resalta el elemento en amarillo para verlo en la captura
+        driver.execute_script("arguments[0].style.border='3px solid red'; arguments[0].style.background='yellow';", menu_buzones)
+        driver.save_screenshot("paso2_buzones_encontrado.png")
+        print(">> Captura guardada: paso2_buzones_encontrado.png")
 
-        # 6. Hacer clic en "Entrada" con JavaScript directamente
+        driver.execute_script("arguments[0].click();", menu_buzones)
+        print("Clic en Buzones hecho...")
+        time.sleep(1)
+        driver.save_screenshot("paso3_despues_clic_buzones.png")
+        print(">> Captura guardada: paso3_despues_clic_buzones.png")
+
+        # 6. Forzar visibilidad del submenú y hacer clic en "Entrada"
+        driver.execute_script("""
+            var submenus = document.querySelectorAll('.sub-menu');
+            submenus.forEach(function(m){ m.style.display='block'; m.style.visibility='visible'; });
+        """)
+        time.sleep(0.5)
+
         entrada = wait.until(
             EC.presence_of_element_located(
                 (By.XPATH, "//ul[contains(@class,'sub-menu')]//a[contains(text(),'Entrada')]")
             )
         )
+        driver.execute_script("arguments[0].style.border='3px solid blue'; arguments[0].style.background='cyan';", entrada)
+        driver.save_screenshot("paso4_entrada_encontrada.png")
+        print(">> Captura guardada: paso4_entrada_encontrada.png")
+
         driver.execute_script("arguments[0].click();", entrada)
         print("Clic en Entrada realizado!")
 
         # 7. Esperar a que cargue la bandeja de entrada
         time.sleep(3)
+        driver.save_screenshot("paso5_resultado_final.png")
+        print(">> Captura guardada: paso5_resultado_final.png")
         print(f"Página actual: {driver.current_url}")
         print("Listo! Estás en Buzones > Entrada.")
 
